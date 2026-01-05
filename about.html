@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about DGS-Pay - our mission to democratize payments across Africa with enterprise-grade infrastructure.">
+    <title>About Us - DGS-Pay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        navy: '#1e3a8a',
+                        accent: '#f97316'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@latest/font/lucide.min.css">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="bg-white text-gray-900">
+    <!-- Announcement Bar -->
+    <div id="announcement-bar" class="bg-navy text-white py-2 px-4 text-center text-sm">
+        <span>📢 News: DGS-Pay API v2.0 is now available with enhanced features</span>
+        <button onclick="dismissAnnouncement()" class="ml-4 text-white hover:text-gray-300 font-bold">&times;</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm desktop-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-navy">DGS<span class="text-primary">-Pay</span></a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-primary font-medium">Home</a>
+                    <a href="pricing.html" class="text-gray-700 hover:text-primary font-medium">Pricing</a>
+                    <a href="documentation.html" class="text-gray-700 hover:text-primary font-medium">Documentation</a>
+                    <a href="why-dgs-pay.html" class="text-gray-700 hover:text-primary font-medium">Why DGS-Pay</a>
+                    <a href="partners.html" class="text-gray-700 hover:text-primary font-medium">Partners</a>
+                    <a href="about.html" class="text-gray-900 hover:text-primary font-medium">About</a>
+                </div>
+                <div class="hidden md:flex space-x-4">
+                    <a href="get-started.html" class="bg-primary text-white px-6 py-2 rounded-md font-medium hover:bg-blue-800 transition">Get Started</a>
+                    <a href="login.html" class="border-2 border-primary text-primary px-6 py-2 rounded-md font-medium hover:bg-primary hover:text-white transition">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-nav fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50 md:hidden">
+        <div class="flex justify-around items-center h-16">
+            <a href="index.html" class="flex flex-col items-center text-gray-600 hover:text-primary">
+                <i data-lucide="home" class="w-5 h-5"></i>
+                <span class="text-xs mt-1">Home</span>
+            </a>
+            <a href="pricing.html" class="flex flex-col items-center text-gray-600 hover:text-primary">
+                <i data-lucide="dollar-sign" class="w-5 h-5"></i>
+                <span class="text-xs mt-1">Pricing</span>
+            </a>
+            <a href="documentation.html" class="flex flex-col items-center text-gray-600 hover:text-primary">
+                <i data-lucide="book-open" class="w-5 h-5"></i>
+                <span class="text-xs mt-1">Docs</span>
+            </a>
+            <a href="get-started.html" class="flex flex-col items-center text-gray-600 hover:text-primary">
+                <i data-lucide="rocket" class="w-5 h-5"></i>
+                <span class="text-xs mt-1">Start</span>
+            </a>
+            <a href="login.html" class="flex flex-col items-center text-gray-600 hover:text-primary">
+                <i data-lucide="user" class="w-5 h-5"></i>
+                <span class="text-xs mt-1">Account</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="bg-white py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-5xl font-bold text-navy mb-6">About DGS-Pay</h1>
+            <p class="text-xl text-gray-600 mb-8">Building the payment infrastructure that powers African businesses</p>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="bg-gray-50 py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold text-navy mb-6">Our Mission</h2>
+                    <p class="text-lg text-gray-700 mb-6">
+                        To democratize access to world-class payment infrastructure across Africa. We believe every business, from solo developers to large enterprises, deserves reliable, secure, and affordable payment solutions.
+                    </p>
+                    <p class="text-lg text-gray-700 mb-6">
+                        DGS-Pay was built to solve the payment challenges that African businesses face every day—high fees, complex integrations, poor documentation, and unreliable service. We're changing that.
+                    </p>
+                </div>
+                <div class="bg-navy text-white p-8 rounded-lg">
+                    <h3 class="text-2xl font-bold mb-6">Our Values</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-accent mr-3 flex-shrink-0 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold mb-1">Transparency</h4>
+                                <p class="text-sm text-gray-300">Clear pricing, honest communication, no hidden fees</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-accent mr-3 flex-shrink-0 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold mb-1">Developer First</h4>
+                                <p class="text-sm text-gray-300">Built by developers who understand integration pain</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-accent mr-3 flex-shrink-0 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold mb-1">Reliability</h4>
+                                <p class="text-sm text-gray-300">99.9% uptime because your business depends on it</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-accent mr-3 flex-shrink-0 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold mb-1">Accessibility</h4>
+                                <p class="text-sm text-gray-300">Payment solutions for businesses of all sizes</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="bg-white py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-navy mb-6 text-center">Our Story</h2>
+            <div class="prose prose-lg max-w-none text-gray-700">
+                <p class="mb-4">
+                    DGS-Pay was born from firsthand experience with the payment challenges facing African businesses. As developers and entrepreneurs ourselves, we struggled with complicated APIs, poor documentation, unreliable service, and fees that didn't make sense.
+                </p>
+                <p class="mb-4">
+                    We knew there had to be a better way. So we built it.
+                </p>
+                <p class="mb-4">
+                    Starting in Rwanda, we've grown to serve businesses across Uganda, Kenya, and Nigeria. Our platform processes millions in transactions monthly, but we've never lost sight of our founding principle: payment infrastructure should be simple, reliable, and accessible to everyone.
+                </p>
+                <p>
+                    Today, DGS-Pay powers payments for e-commerce platforms, educational institutions, healthcare providers, fintech startups, and more. We're proud to be part of Africa's digital transformation.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="bg-gray-50 py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-navy mb-4">Meet Our Team</h2>
+                <p class="text-gray-600 text-lg">Dedicated professionals committed to your success</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-lg border border-gray-200 text-center">
+                    <div class="w-24 h-24 bg-primary rounded-full flex items-center justify-center text-white text-3xl font-bold mx-auto mb-4">
+                        DM
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-2">Daniel Mugisha</h3>
+                    <p class="text-gray-600 mb-4">CEO & Co-Founder</p>
+                    <p class="text-sm text-gray-700">Former fintech engineer with 10+ years building payment systems</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg border border-gray-200 text-center">
+                    <div class="w-24 h-24 bg-primary rounded-full flex items-center justify-center text-white text-3xl font-bold mx-auto mb-4">
+                        AN
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-2">Amina Niyonzima</h3>
+                    <p class="text-gray-600 mb-4">CTO & Co-Founder</p>
+                    <p class="text-sm text-gray-700">Architect of scalable systems serving millions of users</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg border border-gray-200 text-center">
+                    <div class="w-24 h-24 bg-primary rounded-full flex items-center justify-center text-white text-3xl font-bold mx-auto mb-4">
+                        EK
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-2">Eric Kwizera</h3>
+                    <p class="text-gray-600 mb-4">Head of Product</p>
+                    <p class="text-sm text-gray-700">Product leader focused on developer experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="bg-white py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-navy mb-4">Get in Touch</h2>
+                <p class="text-gray-600 text-lg">We'd love to hear from you</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="mail" class="w-8 h-8 text-primary"></i>
+                    </div>
+                    <h3 class="font-bold text-navy mb-2">Email Us</h3>
+                    <p class="text-gray-600 text-sm">support@dgspay.rw</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="phone" class="w-8 h-8 text-primary"></i>
+                    </div>
+                    <h3 class="font-bold text-navy mb-2">Call Us</h3>
+                    <p class="text-gray-600 text-sm">+250 788 123 456</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="map-pin" class="w-8 h-8 text-primary"></i>
+                    </div>
+                    <h3 class="font-bold text-navy mb-2">Visit Us</h3>
+                    <p class="text-gray-600 text-sm">Kigali, Rwanda</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="bg-primary py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-bold text-white mb-6">Join Us on This Journey</h2>
+            <p class="text-xl text-blue-100 mb-8">Start accepting payments today and be part of Africa's digital future</p>
+            <a href="get-started.html" class="inline-block bg-white text-primary px-8 py-3 rounded-md font-medium text-lg hover:bg-gray-100 transition">
+                Get Started Free
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy text-white py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">DGS<span class="text-accent">-Pay</span></h3>
+                    <p class="text-gray-300 text-sm">Enterprise payment infrastructure for Africa</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Product</h4>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li><a href="pricing.html" class="hover:text-white">Pricing</a></li>
+                        <li><a href="documentation.html" class="hover:text-white">Documentation</a></li>
+                        <li><a href="why-dgs-pay.html" class="hover:text-white">Why DGS-Pay</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li><a href="about.html" class="hover:text-white">About</a></li>
+                        <li><a href="partners.html" class="hover:text-white">Partners</a></li>
+                        <li><a href="#" class="hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2025 DGS-Pay. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>

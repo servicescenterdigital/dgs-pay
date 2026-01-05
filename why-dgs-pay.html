@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Why choose DGS-Pay? Enterprise-grade payment infrastructure with developer-friendly APIs, bank-level security, and pan-African coverage.">
+    <title>Why DGS-Pay - Enterprise Payment Gateway</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        navy: '#1e3a8a',
+                        accent: '#f97316'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@latest/font/lucide.min.css">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="bg-white text-gray-900">
+    <!-- Announcement Bar -->
+    <div id="announcement-bar" class="bg-navy text-white py-2 px-4 text-center text-sm">
+        <span>📢 News: DGS-Pay API v2.0 is now available with enhanced features</span>
+        <button onclick="dismissAnnouncement()" class="ml-4 text-white hover:text-gray-300 font-bold">&times;</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm desktop-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-navy">DGS<span class="text-primary">-Pay</span></a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-primary font-medium">Home</a>
+                    <a href="pricing.html" class="text-gray-700 hover:text-primary font-medium">Pricing</a>
+                    <a href="documentation.html" class="text-gray-700 hover:text-primary font-medium">Documentation</a>
+                    <a href="why-dgs-pay.html" class="text-gray-900 hover:text-primary font-medium">Why DGS-Pay</a>
+                    <a href="partners.html" class="text-gray-700 hover:text-primary font-medium">Partners</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary font-medium">About</a>
+                </div>
+                <div class="hidden md:flex space-x-4">
+                    <a href="get-started.html" class="bg-primary text-white px-6 py-2 rounded-md font-medium hover:bg-blue-800 transition">Get Started</a>
+                    <a href="login.html" class="border-2 border-primary text-primary px-6 py-2 rounded-md font-medium hover:bg-primary hover:text-white transition">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-nav fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50 md:hidden">
+        <div class="flex justify-around items-center h-16">
+            <a href="index.html" class="flex flex-col items-center text-gray-600 hover:text-primary">
+                <i data-lucide="home" class="w-5 h-5"></i>
+                <span class="text-xs mt-1">Home</span>
+            </a>
+            <a href="pricing.html" class="flex flex-col items-center text-gray-600 hover:text-primary">
+                <i data-lucide="dollar-sign" class="w-5 h-5"></i>
+                <span class="text-xs mt-1">Pricing</span>
+            </a>
+            <a href="documentation.html" class="flex flex-col items-center text-gray-600 hover:text-primary">
+                <i data-lucide="book-open" class="w-5 h-5"></i>
+                <span class="text-xs mt-1">Docs</span>
+            </a>
+            <a href="get-started.html" class="flex flex-col items-center text-gray-600 hover:text-primary">
+                <i data-lucide="rocket" class="w-5 h-5"></i>
+                <span class="text-xs mt-1">Start</span>
+            </a>
+            <a href="login.html" class="flex flex-col items-center text-gray-600 hover:text-primary">
+                <i data-lucide="user" class="w-5 h-5"></i>
+                <span class="text-xs mt-1">Account</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="bg-white py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-5xl font-bold text-navy mb-6">Why Choose DGS-Pay?</h1>
+            <p class="text-xl text-gray-600 mb-8">Enterprise payment infrastructure built for scale, security, and developer experience</p>
+        </div>
+    </section>
+
+    <!-- Differentiators Section -->
+    <section class="bg-gray-50 py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-navy mb-4">What Sets Us Apart</h2>
+                <p class="text-gray-600 text-lg">Built specifically for African businesses with global standards</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-lg border-2 border-gray-200 hover:border-primary transition">
+                    <i data-lucide="code-2" class="w-12 h-12 text-primary mb-4"></i>
+                    <h3 class="text-2xl font-bold text-navy mb-4">Developer-First Approach</h3>
+                    <p class="text-gray-700 mb-4">Clean RESTful APIs designed by developers, for developers. Comprehensive documentation, code examples in multiple languages, and SDKs that make integration seamless.</p>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <i data-lucide="check" class="w-5 h-5 text-green-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                            <span>Sandbox environment for testing</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check" class="w-5 h-5 text-green-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                            <span>Detailed error messages</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check" class="w-5 h-5 text-green-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                            <span>Webhook notifications</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg border-2 border-gray-200 hover:border-primary transition">
+                    <i data-lucide="shield-check" class="w-12 h-12 text-primary mb-4"></i>
+                    <h3 class="text-2xl font-bold text-navy mb-4">Bank-Level Security</h3>
+                    <p class="text-gray-700 mb-4">AES-256-CBC encryption, PCI DSS compliance, and comprehensive fraud detection protect every transaction. Your customers' data is always secure.</p>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <i data-lucide="check" class="w-5 h-5 text-green-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                            <span>PCI DSS Level 1 compliant</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check" class="w-5 h-5 text-green-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                            <span>Real-time fraud detection</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check" class="w-5 h-5 text-green-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                            <span>3D Secure authentication</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg border-2 border-gray-200 hover:border-primary transition">
+                    <i data-lucide="globe-2" class="w-12 h-12 text-primary mb-4"></i>
+                    <h3 class="text-2xl font-bold text-navy mb-4">Pan-African Coverage</h3>
+                    <p class="text-gray-700 mb-4">Accept payments from multiple African countries with unified API. Support for mobile money, cards, and bank transfers across Rwanda, Uganda, Kenya, and Nigeria.</p>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <i data-lucide="check" class="w-5 h-5 text-green-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                            <span>Multiple currencies (RWF, UGX, KES, NGN)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check" class="w-5 h-5 text-green-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                            <span>Local payment methods</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check" class="w-5 h-5 text-green-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                            <span>Expanding to more countries</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg border-2 border-gray-200 hover:border-primary transition">
+                    <i data-lucide="zap" class="w-12 h-12 text-primary mb-4"></i>
+                    <h3 class="text-2xl font-bold text-navy mb-4">Lightning Fast Performance</h3>
+                    <p class="text-gray-700 mb-4">Process payments in seconds with 99.9% uptime SLA. Our infrastructure is built to scale with your business, handling thousands of transactions per second.</p>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <i data-lucide="check" class="w-5 h-5 text-green-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                            <span>&lt;2s average response time</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check" class="w-5 h-5 text-green-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                            <span>99.9% uptime guarantee</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check" class="w-5 h-5 text-green-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                            <span>Auto-scaling infrastructure</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section class="bg-white py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-navy mb-4">Enterprise Architecture</h2>
+                <p class="text-gray-600 text-lg">Built on modern, scalable infrastructure</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="bg-blue-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="server" class="w-10 h-10 text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-3">Microservices Architecture</h3>
+                    <p class="text-gray-700">Modular, scalable services that ensure high availability and fault tolerance</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-blue-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="database" class="w-10 h-10 text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-3">Redundant Data Storage</h3>
+                    <p class="text-gray-700">Multi-region data replication ensures your transaction data is always safe</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-blue-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="shield" class="w-10 h-10 text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-3">Advanced Security Layers</h3>
+                    <p class="text-gray-700">Multiple security layers including DDoS protection and intrusion detection</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reliability Section -->
+    <section class="bg-gray-50 py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-navy mb-6">Built for Reliability</h2>
+                    <p class="text-gray-700 mb-6">Your payment infrastructure should work flawlessly, every time. That's why we've built DGS-Pay with enterprise-grade reliability at its core.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="bg-primary rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 mr-4">
+                                <i data-lucide="check" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy mb-1">Automated Failover</h4>
+                                <p class="text-gray-600 text-sm">Instant failover to backup systems ensures zero downtime</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-primary rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 mr-4">
+                                <i data-lucide="check" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy mb-1">Real-Time Monitoring</h4>
+                                <p class="text-gray-600 text-sm">24/7 system monitoring with instant alerts</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-primary rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 mr-4">
+                                <i data-lucide="check" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy mb-1">Transaction Reconciliation</h4>
+                                <p class="text-gray-600 text-sm">Automated reconciliation ensures accuracy</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-primary rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 mr-4">
+                                <i data-lucide="check" class="w-5 h-5 text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy mb-1">Webhook Retry Logic</h4>
+                                <p class="text-gray-600 text-sm">Automatic retries ensure you never miss a notification</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-navy rounded-lg p-8 text-white">
+                    <h3 class="text-2xl font-bold mb-6">By the Numbers</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="text-4xl font-bold text-accent mb-2">99.9%</div>
+                            <div class="text-gray-300">Uptime SLA with financial guarantee</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold text-accent mb-2">&lt;2s</div>
+                            <div class="text-gray-300">Average API response time</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold text-accent mb-2">24/7</div>
+                            <div class="text-gray-300">Technical support availability</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold text-accent mb-2">100%</div>
+                            <div class="text-gray-300">PCI DSS compliant</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Developer Experience Section -->
+    <section class="bg-white py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-navy mb-4">Developer Experience Matters</h2>
+                <p class="text-gray-600 text-lg">We know integration can be complex. We've made it simple.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="border-l-4 border-primary pl-4">
+                    <i data-lucide="book-open" class="w-8 h-8 text-primary mb-3"></i>
+                    <h4 class="font-bold text-navy mb-2">Comprehensive Docs</h4>
+                    <p class="text-gray-600 text-sm">Every endpoint documented with examples</p>
+                </div>
+                <div class="border-l-4 border-primary pl-4">
+                    <i data-lucide="code" class="w-8 h-8 text-primary mb-3"></i>
+                    <h4 class="font-bold text-navy mb-2">Code Examples</h4>
+                    <p class="text-gray-600 text-sm">PHP, Python, JavaScript, and more</p>
+                </div>
+                <div class="border-l-4 border-primary pl-4">
+                    <i data-lucide="flask-conical" class="w-8 h-8 text-primary mb-3"></i>
+                    <h4 class="font-bold text-navy mb-2">Sandbox Testing</h4>
+                    <p class="text-gray-600 text-sm">Test without real transactions</p>
+                </div>
+                <div class="border-l-4 border-primary pl-4">
+                    <i data-lucide="webhook" class="w-8 h-8 text-primary mb-3"></i>
+                    <h4 class="font-bold text-navy mb-2">Webhook Testing</h4>
+                    <p class="text-gray-600 text-sm">Test webhooks in development</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="bg-primary py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-bold text-white mb-6">Ready to Experience the Difference?</h2>
+            <p class="text-xl text-blue-100 mb-8">Join businesses across Africa choosing DGS-Pay for their payment infrastructure</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="get-started.html" class="bg-white text-primary px-8 py-3 rounded-md font-medium text-lg hover:bg-gray-100 transition">
+                    Get Started Free
+                </a>
+                <a href="documentation.html" class="border-2 border-white text-white px-8 py-3 rounded-md font-medium text-lg hover:bg-white hover:text-primary transition">
+                    View Documentation
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy text-white py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">DGS<span class="text-accent">-Pay</span></h3>
+                    <p class="text-gray-300 text-sm">Enterprise payment infrastructure for Africa</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Product</h4>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li><a href="pricing.html" class="hover:text-white">Pricing</a></li>
+                        <li><a href="documentation.html" class="hover:text-white">Documentation</a></li>
+                        <li><a href="why-dgs-pay.html" class="hover:text-white">Why DGS-Pay</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li><a href="about.html" class="hover:text-white">About</a></li>
+                        <li><a href="partners.html" class="hover:text-white">Partners</a></li>
+                        <li><a href="#" class="hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2025 DGS-Pay. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>

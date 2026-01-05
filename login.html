@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login to your DGS-Pay account. Access your dashboard and manage payments.">
+    <title>Login - DGS-Pay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        navy: '#1e3a8a',
+                        accent: '#f97316'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@latest/font/lucide.min.css">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="bg-gray-50">
+    <div class="min-h-screen flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <!-- Logo and Header -->
+        <div class="sm:mx-auto sm:w-full sm:max-w-md">
+            <a href="index.html" class="flex justify-center">
+                <h1 class="text-4xl font-bold text-navy">DGS<span class="text-primary">-Pay</span></h1>
+            </a>
+            <h2 class="mt-6 text-center text-3xl font-bold text-navy">
+                Sign in to your account
+            </h2>
+            <p class="mt-2 text-center text-sm text-gray-600">
+                Or
+                <a href="get-started.html" class="font-medium text-primary hover:underline">
+                    create a free account
+                </a>
+            </p>
+        </div>
+
+        <!-- Login Form -->
+        <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+            <div class="bg-white py-8 px-6 shadow-lg rounded-lg border border-gray-200">
+                <form class="space-y-6">
+                    <div>
+                        <label for="email" class="block text-sm font-bold text-navy mb-2">
+                            Email address
+                        </label>
+                        <input 
+                            id="email" 
+                            name="email" 
+                            type="email" 
+                            autocomplete="email" 
+                            required 
+                            class="w-full px-4 py-2 border-2 border-gray-300 rounded-md focus:border-primary focus:outline-none"
+                            placeholder="you@company.com"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-sm font-bold text-navy mb-2">
+                            Password
+                        </label>
+                        <input 
+                            id="password" 
+                            name="password" 
+                            type="password" 
+                            autocomplete="current-password" 
+                            required 
+                            class="w-full px-4 py-2 border-2 border-gray-300 rounded-md focus:border-primary focus:outline-none"
+                            placeholder="••••••••"
+                        >
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <input 
+                                id="remember-me" 
+                                name="remember-me" 
+                                type="checkbox" 
+                                class="h-4 w-4 text-primary border-gray-300 rounded focus:ring-primary"
+                            >
+                            <label for="remember-me" class="ml-2 block text-sm text-gray-700">
+                                Remember me
+                            </label>
+                        </div>
+
+                        <div class="text-sm">
+                            <a href="#" class="font-medium text-primary hover:underline">
+                                Forgot password?
+                            </a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <button 
+                            type="submit" 
+                            class="w-full bg-primary text-white py-3 rounded-md font-bold text-lg hover:bg-blue-800 transition flex items-center justify-center"
+                        >
+                            <i data-lucide="log-in" class="w-5 h-5 mr-2"></i>
+                            Sign in
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Divider -->
+                <div class="mt-6">
+                    <div class="relative">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-gray-300"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-2 bg-white text-gray-500">Or continue with</span>
+                        </div>
+                    </div>
+
+                    <!-- Alternative Login Methods -->
+                    <div class="mt-6 grid grid-cols-2 gap-3">
+                        <button class="w-full border-2 border-gray-300 rounded-md py-2 px-4 flex items-center justify-center hover:border-primary hover:bg-gray-50 transition">
+                            <i data-lucide="github" class="w-5 h-5 mr-2"></i>
+                            <span class="text-sm font-medium text-gray-700">GitHub</span>
+                        </button>
+                        <button class="w-full border-2 border-gray-300 rounded-md py-2 px-4 flex items-center justify-center hover:border-primary hover:bg-gray-50 transition">
+                            <i data-lucide="chrome" class="w-5 h-5 mr-2"></i>
+                            <span class="text-sm font-medium text-gray-700">Google</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Notice -->
+            <div class="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <div class="flex items-start">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-primary mr-3 flex-shrink-0 mt-0.5"></i>
+                    <div>
+                        <h3 class="text-sm font-bold text-navy mb-1">Secure Login</h3>
+                        <p class="text-xs text-gray-700">Your connection is encrypted with 256-bit SSL. We never store your password in plain text.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Need Help -->
+            <div class="mt-6 text-center">
+                <p class="text-sm text-gray-600">
+                    Need help? <a href="about.html" class="text-primary font-medium hover:underline">Contact Support</a>
+                </p>
+            </div>
+
+            <!-- Back to Home -->
+            <div class="mt-4 text-center">
+                <a href="index.html" class="text-sm text-gray-600 hover:text-primary flex items-center justify-center">
+                    <i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i>
+                    Back to home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
