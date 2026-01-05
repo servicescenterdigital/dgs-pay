@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete API documentation for DGS-Pay payment gateway. Mobile money, card payments, bank transfers, and more.">
+    <title>API Documentation - DGS-Pay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        navy: '#1e3a8a',
+                        accent: '#f97316'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@latest/font/lucide.min.css">
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+</head>
+<body class="bg-white text-gray-900">
+    <!-- Announcement Bar -->
+    <div id="announcement-bar" class="bg-navy text-white py-2 px-4 text-center text-sm">
+        <span>📢 News: DGS-Pay API v2.0 is now available with enhanced features</span>
+        <button onclick="dismissAnnouncement()" class="ml-4 text-white hover:text-gray-300 font-bold">&times;</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm desktop-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-navy">DGS<span class="text-primary">-Pay</span></a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-primary font-medium">Home</a>
+                    <a href="pricing.html" class="text-gray-700 hover:text-primary font-medium">Pricing</a>
+                    <a href="documentation.html" class="text-gray-900 hover:text-primary font-medium">Documentation</a>
+                    <a href="why-dgs-pay.html" class="text-gray-700 hover:text-primary font-medium">Why DGS-Pay</a>
+                    <a href="partners.html" class="text-gray-700 hover:text-primary font-medium">Partners</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary font-medium">About</a>
+                </div>
+                <div class="hidden md:flex space-x-4">
+                    <a href="get-started.html" class="bg-primary text-white px-6 py-2 rounded-md font-medium hover:bg-blue-800 transition">Get Started</a>
+                    <a href="login.html" class="border-2 border-primary text-primary px-6 py-2 rounded-md font-medium hover:bg-primary hover:text-white transition">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-nav fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50 md:hidden">
+        <div class="flex justify-around items-center h-16">
+            <a href="index.html" class="flex flex-col items-center text-gray-600 hover:text-primary">
+                <i data-lucide="home" class="w-5 h-5"></i>
+                <span class="text-xs mt-1">Home</span>
+            </a>
+            <a href="pricing.html" class="flex flex-col items-center text-gray-600 hover:text-primary">
+                <i data-lucide="dollar-sign" class="w-5 h-5"></i>
+                <span class="text-xs mt-1">Pricing</span>
+            </a>
+            <a href="documentation.html" class="flex flex-col items-center text-primary">
+                <i data-lucide="book-open" class="w-5 h-5"></i>
+                <span class="text-xs mt-1">Docs</span>
+            </a>
+            <a href="get-started.html" class="flex flex-col items-center text-gray-600 hover:text-primary">
+                <i data-lucide="rocket" class="w-5 h-5"></i>
+                <span class="text-xs mt-1">Start</span>
+            </a>
+            <a href="login.html" class="flex flex-col items-center text-gray-600 hover:text-primary">
+                <i data-lucide="user" class="w-5 h-5"></i>
+                <span class="text-xs mt-1">Account</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Documentation Layout -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid md:grid-cols-4 gap-8">
+            <!-- Sidebar -->
+            <aside class="md:col-span-1">
+                <div class="doc-sidebar bg-white border border-gray-200 rounded-lg p-4">
+                    <div class="mb-4">
+                        <input 
+                            type="text" 
+                            id="search-docs" 
+                            placeholder="Search documentation..." 
+                            onkeyup="searchDocs()"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:border-primary"
+                        >
+                    </div>
+                    <nav class="space-y-1">
+                        <a href="#authentication" class="doc-nav-link">Authentication</a>
+                        <a href="#mobile-money" class="doc-nav-link">Mobile Money API</a>
+                        <a href="#mobile-money-init" class="doc-nav-link text-sm pl-6">Init Payment</a>
+                        <a href="#mobile-money-response" class="doc-nav-link text-sm pl-6">Response Format</a>
+                        <a href="#mobile-money-webhook" class="doc-nav-link text-sm pl-6">Webhook Handling</a>
+                        <a href="#card-payments" class="doc-nav-link">Card Payments API</a>
+                        <a href="#card-encryption" class="doc-nav-link text-sm pl-6">Encryption Guide</a>
+                        <a href="#card-init" class="doc-nav-link text-sm pl-6">Init Payment</a>
+                        <a href="#card-authorize" class="doc-nav-link text-sm pl-6">Authorization</a>
+                        <a href="#card-multi-step" class="doc-nav-link text-sm pl-6">Multi-Step Auth</a>
+                        <a href="#payouts" class="doc-nav-link">Payouts & Disbursement</a>
+                        <a href="#payout-flow" class="doc-nav-link text-sm pl-6">Payout Flow</a>
+                        <a href="#payout-bank" class="doc-nav-link text-sm pl-6">Bank Payouts</a>
+                        <a href="#payout-mobile" class="doc-nav-link text-sm pl-6">Mobile Payouts</a>
+                        <a href="#wallet" class="doc-nav-link">Wallet & Transactions</a>
+                        <a href="#wallet-balance" class="doc-nav-link text-sm pl-6">Account Balance</a>
+                        <a href="#wallet-transactions" class="doc-nav-link text-sm pl-6">Transaction List</a>
+                        <a href="#wallet-status" class="doc-nav-link text-sm pl-6">Transaction Status</a>
+                        <a href="#simulation" class="doc-nav-link">Testing & Simulation</a>
+                        <a href="#error-codes" class="doc-nav-link">Error Codes</a>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="md:col-span-3">
+                <div class="bg-white rounded-lg border border-gray-200 p-8">
+                    <h1 class="text-4xl font-bold text-navy mb-4">API Documentation</h1>
+                    <p class="text-xl text-gray-600 mb-8">Complete guide to integrating DGS-Pay payment infrastructure</p>
+
+                    <!-- Authentication Section -->
+                    <section id="authentication" class="doc-section mb-16">
+                        <h2 class="text-3xl font-bold text-navy mb-6 border-b-4 border-primary pb-2">API Authentication</h2>
+                        <p class="text-gray-700 mb-6">All DGS API endpoints require Bearer Token authentication. Include your token in the HTTP Authorization header for every request.</p>
+                        
+                        <h3 class="text-xl font-bold text-navy mb-4">Authentication Header</h3>
+                        <pre class="mb-6"><code class="language-http">Authorization: Bearer YOUR_DGS_API_TOKEN
+Content-Type: application/json</code></pre>
+
+                        <h3 class="text-xl font-bold text-navy mb-4">Base URL</h3>
+                        <pre class="mb-6"><code class="language-bash">https://pay.digitalservicescenter.rw/api-v2</code></pre>
+
+                        <h3 class="text-xl font-bold text-navy mb-4">Requesting a Token</h3>
+                        <p class="text-gray-700 mb-4">Use the following endpoint to request a token for sandbox or live environments:</p>
+                        <div class="bg-blue-50 border-l-4 border-primary p-4 mb-4">
+                            <span class="api-method post">POST</span>
+                            <code>/api-v2/token/{environment}</code>
+                        </div>
+                        
+                        <table class="mb-6">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Type</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>account_number</code></td>
+                                    <td>string</td>
+                                    <td>Your DGS-assigned client account number</td>
+                                </tr>
+                                <tr>
+                                    <td><code>client_secret</code></td>
+                                    <td>string</td>
+                                    <td>Secret key assigned for the environment</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4 class="text-lg font-bold mb-3">Example Request</h4>
+                        <pre class="mb-6"><code class="language-bash">curl -X POST "https://pay.digitalservicescenter.rw/api-v2/token/live" \
+-H "Content-Type: application/x-www-form-urlencoded" \
+-d "account_number=ACC-2322-0001" \
+-d "client_secret=your_live_secret"</code></pre>
+
+                        <h4 class="text-lg font-bold mb-3">Successful Response</h4>
+                        <pre class="mb-6"><code class="language-json">{
+  "access_token": "a3f4e2d5b1c9f0...",
+  "token_type": "Bearer",
+  "expires_in": 600,
+  "environment": "live"
+}</code></pre>
+
+                        <div class="note-box warning">
+                            <strong>Token Expiration:</strong> Tokens expire after 10 minutes (600 seconds). Implement token refresh logic in your application.
+                        </div>
+
+                        <h3 class="text-xl font-bold text-navy mb-4 mt-6">Available API Codes</h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <h4 class="font-bold text-navy mb-2">PAYIN_MOBILE</h4>
+                                <p class="text-sm text-gray-600">Mobile Money Collection</p>
+                            </div>
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <h4 class="font-bold text-navy mb-2">PAYIN_CARD_LOCAL</h4>
+                                <p class="text-sm text-gray-600">Local Card Collection</p>
+                            </div>
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <h4 class="font-bold text-navy mb-2">PAYIN_CARD_INTL</h4>
+                                <p class="text-sm text-gray-600">International Card Collection</p>
+                            </div>
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <h4 class="font-bold text-navy mb-2">PAYOUT_BANK</h4>
+                                <p class="text-sm text-gray-600">Bank Payouts</p>
+                            </div>
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <h4 class="font-bold text-navy mb-2">PAYOUT_MOBILE</h4>
+                                <p class="text-sm text-gray-600">Mobile Money Payouts</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Mobile Money API Section -->
+                    <section id="mobile-money" class="doc-section mb-16">
+                        <h2 class="text-3xl font-bold text-navy mb-6 border-b-4 border-primary pb-2">Mobile Money API</h2>
+                        <p class="text-gray-700 mb-6">Seamlessly integrate with MTN, Airtel, and Vodafone mobile money platforms for secure payment collection and disbursement.</p>
+
+                        <div class="grid md:grid-cols-3 gap-4 mb-8">
+                            <div class="border-2 border-primary rounded-lg p-4 text-center">
+                                <i data-lucide="smartphone" class="w-12 h-12 mx-auto text-primary mb-2"></i>
+                                <h4 class="font-bold mb-1">MTN Mobile Money</h4>
+                                <p class="text-sm text-gray-600">Leading mobile money provider</p>
+                            </div>
+                            <div class="border-2 border-primary rounded-lg p-4 text-center">
+                                <i data-lucide="smartphone" class="w-12 h-12 mx-auto text-primary mb-2"></i>
+                                <h4 class="font-bold mb-1">Airtel Money</h4>
+                                <p class="text-sm text-gray-600">Reliable mobile payments</p>
+                            </div>
+                            <div class="border-2 border-primary rounded-lg p-4 text-center">
+                                <i data-lucide="globe" class="w-12 h-12 mx-auto text-primary mb-2"></i>
+                                <h4 class="font-bold mb-1">Other Countries</h4>
+                                <p class="text-sm text-gray-600">RW, UG, NG, KE</p>
+                            </div>
+                        </div>
+
+                        <h3 id="mobile-money-init" class="text-2xl font-bold text-navy mb-4">Initiate Mobile Money Payment</h3>
+                        <div class="bg-blue-50 border-l-4 border-primary p-4 mb-4">
+                            <span class="api-method post">POST</span>
+                            <code>/api/init_payment</code>
+                        </div>
+
+                        <p class="text-gray-700 mb-6">Use this endpoint to collect funds via mobile money. Always provide the correct currency, country code, and provider for successful processing.</p>
+
+                        <h4 class="text-lg font-bold mb-3">Request Parameters</h4>
+                        <table class="mb-6">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="4" class="bg-gray-50 font-bold">pay_info Object</td>
+                                </tr>
+                                <tr>
+                                    <td><code>amount</code></td>
+                                    <td>numeric</td>
+                                    <td><span class="badge badge-required">required</span></td>
+                                    <td>Payment amount</td>
+                                </tr>
+                                <tr>
+                                    <td><code>currency</code></td>
+                                    <td>string</td>
+                                    <td><span class="badge badge-required">required</span></td>
+                                    <td>ISO 4217 currency code (RWF, UGX, KES)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>api_code</code></td>
+                                    <td>string</td>
+                                    <td><span class="badge badge-required">required</span></td>
+                                    <td>Must be PAYIN_MOBILE</td>
+                                </tr>
+                                <tr>
+                                    <td><code>reference</code></td>
+                                    <td>string</td>
+                                    <td><span class="badge badge-required">required</span></td>
+                                    <td>Unique alphanumeric transaction reference</td>
+                                </tr>
+                                <tr>
+                                    <td><code>callback_url</code></td>
+                                    <td>string</td>
+                                    <td><span class="badge badge-required">required</span></td>
+                                    <td>HTTPS URL for status updates</td>
+                                </tr>
+                                <tr>
+                                    <td><code>description</code></td>
+                                    <td>string</td>
+                                    <td><span class="badge badge-optional">optional</span></td>
+                                    <td>Payment description</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" class="bg-gray-50 font-bold">from Object</td>
+                                </tr>
+                                <tr>
+                                    <td><code>payment_type</code></td>
+                                    <td>string</td>
+                                    <td><span class="badge badge-required">required</span></td>
+                                    <td>Must be mobile_money</td>
+                                </tr>
+                                <tr>
+                                    <td><code>provider</code></td>
+                                    <td>string</td>
+                                    <td><span class="badge badge-required">required</span></td>
+                                    <td>Mobile money provider (MTN, Airtel)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>name</code></td>
+                                    <td>string</td>
+                                    <td><span class="badge badge-required">required</span></td>
+                                    <td>Customer full name</td>
+                                </tr>
+                                <tr>
+                                    <td><code>email</code></td>
+                                    <td>string</td>
+                                    <td><span class="badge badge-required">required</span></td>
+                                    <td>Customer email address</td>
+                                </tr>
+                                <tr>
+                                    <td><code>phone</code></td>
+                                    <td>string</td>
+                                    <td><span class="badge badge-required">required</span></td>
+                                    <td>Customer phone number</td>
+                                </tr>
+                                <tr>
+                                    <td><code>country_code</code></td>
+                                    <td>string</td>
+                                    <td><span class="badge badge-required">required</span></td>
+                                    <td>International country code</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4 class="text-lg font-bold mb-3">Complete Request Example</h4>
+                        <pre class="mb-6"><code class="language-json">{
+  "pay_info": {
+    "amount": 100,
+    "currency": "RWF",
+    "api_code": "PAYIN_MOBILE",
+    "reference": "MMTEST001",
+    "callback_url": "https://your-callback.url",
+    "description": "Test Mobile Money Payment"
+  },
+  "from": {
+    "payment_type": "mobile_money",
+    "provider": "MTN",
+    "name": "John Doe",
+    "email": "john@example.com",
+    "phone": "782589800",
+    "country_code": "250"
+  },
+  "metadata": {
+    "order_id": "12345",
+    "custom_info": "DGS Mobile Money Test"
+  },
+  "simulation": {
+    "context": "auth_pin",
+    "response": "approved"
+  }
+}</code></pre>
+
+                        <h3 id="mobile-money-response" class="text-2xl font-bold text-navy mb-4 mt-8">Response Format</h3>
+                        
+                        <h4 class="text-lg font-bold mb-3">Pending/Success Response</h4>
+                        <pre class="mb-6"><code class="language-json">{
+  "status": "pending",
+  "message": "Charge created",
+  "code": "02",
+  "transaction_id": 100,
+  "tx_ref": "MM1764319676",
+  "payment_type": "mobile_money",
+  "amount": 550,
+  "currency": "RWF",
+  "customer_id": "cus_haqG7fRTfv",
+  "reference": "MM1764319676",
+  "network": "MTN",
+  "phone_number": "0782589800",
+  "fee": 39,
+  "next_action": {
+    "type": "payment_instruction",
+    "note": "Please authorise this payment on your mobile device..."
+  }
+}</code></pre>
+
+                        <h4 class="text-lg font-bold mb-3">Error Response</h4>
+                        <pre class="mb-6"><code class="language-json">{
+  "status": "failed",
+  "message": "Request is not valid",
+  "code": "10400",
+  "transaction_id": 95,
+  "tx_ref": "MM_1764318847",
+  "payment_type": "mobile_money",
+  "errors": {
+    "reference": "must be an alphanumeric string"
+  }
+}</code></pre>
+
+                        <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-6">
+                            <h4 class="font-bold mb-2">Status Indicators</h4>
+                            <ul class="space-y-2 text-sm">
+                                <li><code class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded">pending</code> - Awaiting customer authorization</li>
+                                <li><code class="bg-green-100 text-green-800 px-2 py-1 rounded">success</code> - Payment completed successfully</li>
+                                <li><code class="bg-red-100 text-red-800 px-2 py-1 rounded">failed</code> - Payment failed or was declined</li>
+                            </ul>
+                        </div>
+
+                        <h3 id="mobile-money-webhook" class="text-2xl font-bold text-navy mb-4 mt-8">Webhook Handling</h3>
+                        <p class="text-gray-700 mb-6">DGS sends final payment status updates to your configured callback_url. All webhook requests include a <code>HTTP_DGS_WEBHOOK_SECRET</code> header for verification.</p>
+
+                        <h4 class="text-lg font-bold mb-3">Success Webhook</h4>
+                        <pre class="mb-6"><code class="language-json">{
+  "event": "transaction.completed",
+  "status": "success",
+  "direction": "collection",
+  "reference": "PpSDagadPyP5",
+  "transaction_id": 56,
+  "amount": 550,
+  "currency": "RWF",
+  "fee": 38.5,
+  "net_amount": 511.5,
+  "payment_type": "mobile_money",
+  "customer": {
+    "phone": "2500782589800",
+    "email": "serge.alain@gmail.com",
+    "name": "Alain"
+  },
+  "beneficiary": null,
+  "metadata": {
+    "order_id": "1111",
+    "custom_info": "Data analysis"
+  },
+  "created_at": "2025-12-15T12:42:32.453Z"
+}</code></pre>
+
+                        <h4 class="text-lg font-bold mb-3">Webhook Security</h4>
+                        <pre class="mb-6"><code class="language-php">// Example webhook verification
+$webhookSecret = $_SERVER['HTTP_DGS_WEBHOOK_SECRET'];
+if ($webhookSecret !== 'YOUR_WEBHOOK_SECRET') {
+    http_response_code(401);
+    exit('Unauthorized');
+}</code></pre>
+
+                        <div class="note-box warning">
+                            <strong>Customer Name Requirements:</strong><br>
+                            Always ensure you provide at least two characters for any customer name field. Must be between 2 and 50 characters. Allowed characters: letters, spaces, commas (,), periods (.), apostrophes ('), hyphens (-).
+                        </div>
+
+                        <div class="note-box warning mt-4">
+                            <strong>Reference Field Requirements:</strong><br>
+                            Always ensure your reference contains only letters and numbers. Must be between 6 and 50 characters. Allowed characters: letters (A-Z, a-z) and numbers (0-9) only.
+                        </div>
+                    </section>
+
+                    <!-- Card Payments API Section -->
+                    <section id="card-payments" class="doc-section mb-16">
+                        <h2 class="text-3xl font-bold text-navy mb-6 border-b-4 border-primary pb-2">Card Payments API</h2>
+                        <p class="text-gray-700 mb-6">Secure card processing with AES-256-CBC encryption, supporting VISA, Mastercard, and local card networks with comprehensive fraud protection.</p>
+
+                        <div class="grid md:grid-cols-3 gap-4 mb-8">
+                            <div class="border-2 border-primary rounded-lg p-4 text-center">
+                                <i data-lucide="credit-card" class="w-12 h-12 mx-auto text-primary mb-2"></i>
+                                <h4 class="font-bold mb-1">VISA & Mastercard</h4>
+                                <p class="text-sm text-gray-600">Global card networks</p>
+                            </div>
+                            <div class="border-2 border-primary rounded-lg p-4 text-center">
+                                <i data-lucide="shield" class="w-12 h-12 mx-auto text-primary mb-2"></i>
+                                <h4 class="font-bold mb-1">AES-256-CBC</h4>
+                                <p class="text-sm text-gray-600">Military-grade encryption</p>
+                            </div>
+                            <div class="border-2 border-primary rounded-lg p-4 text-center">
+                                <i data-lucide="shield-check" class="w-12 h-12 mx-auto text-primary mb-2"></i>
+                                <h4 class="font-bold mb-1">3D Secure</h4>
+                                <p class="text-sm text-gray-600">Fraud protection</p>
+                            </div>
+                        </div>
+
+                        <h3 id="card-encryption" class="text-2xl font-bold text-navy mb-4">Card Data Encryption Guide</h3>
+                        <p class="text-gray-700 mb-6">All sensitive card data must be encrypted using AES-256-CBC algorithm before sending to the API. This ensures PCI compliance and protects customer information during transmission.</p>
+
+                        <div class="note-box danger">
+                            <strong>Security Requirements:</strong><br>
+                            • Never send unencrypted card data<br>
+                            • Use HTTPS endpoints only<br>
+                            • Implement proper key management<br>
+                            • Follow PCI DSS compliance guidelines
+                        </div>
+
+                        <h4 class="text-lg font-bold mb-3 mt-6">Encryption Format</h4>
+                        <p class="text-gray-700 mb-4">The encrypted value must be a single Base64 string containing both the IV and ciphertext:</p>
+                        <pre class="mb-6"><code class="language-bash">BASE64( IV + AES256_CBC(plaintext) )</code></pre>
+
+                        <div class="note-box warning">
+                            <strong>Important:</strong> Do NOT send the IV as a separate field. Send only one field per encrypted value.
+                        </div>
+
+                        <h4 class="text-lg font-bold mb-3 mt-6">Fields to Encrypt</h4>
+                        <ul class="list-disc list-inside mb-6 text-gray-700 space-y-2">
+                            <li>Card number</li>
+                            <li>Expiry month</li>
+                            <li>Expiry year</li>
+                            <li>CVV</li>
+                            <li>PIN (if required)</li>
+                        </ul>
+
+                        <h4 class="text-lg font-bold mb-3">PHP Example</h4>
+                        <pre class="mb-6"><code class="language-php">function dgs_encrypt($plaintext, $keyB64) {
+    $key = base64_decode($keyB64);
+    $iv = random_bytes(16);
+    $cipher = openssl_encrypt(
+        $plaintext, 
+        'AES-256-CBC', 
+        $key, 
+        OPENSSL_RAW_DATA, 
+        $iv
+    );
+    return base64_encode($iv . $cipher);
+}</code></pre>
+
+                        <h4 class="text-lg font-bold mb-3">Python Example</h4>
+                        <pre class="mb-6"><code class="language-python">from cryptography.hazmat.primitives import padding
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+import base64
+import os
+
+def dgs_encrypt(plaintext, key_b64):
+    key = base64.b64decode(key_b64)
+    iv = os.urandom(16)
+    
+    padder = padding.PKCS7(128).padder()
+    padded_data = padder.update(plaintext.encode())
+    padded_data += padder.finalize()
+    
+    cipher = Cipher(algorithms.AES(key), modes.CBC(iv))
+    encryptor = cipher.encryptor()
+    ciphertext = encryptor.update(padded_data) + encryptor.finalize()
+    
+    return base64.b64encode(iv + ciphertext).decode()</code></pre>
+
+                        <h3 id="card-init" class="text-2xl font-bold text-navy mb-4 mt-8">Initialize Card Payment</h3>
+                        <div class="bg-blue-50 border-l-4 border-primary p-4 mb-4">
+                            <span class="api-method post">POST</span>
+                            <code>/api/init_payment</code>
+                        </div>
+
+                        <p class="text-gray-700 mb-6">Start a card payment transaction with encrypted card details. This endpoint handles the initial payment request and returns the payment status.</p>
+
+                        <h4 class="text-lg font-bold mb-3">Request Example</h4>
+                        <pre class="mb-6"><code class="language-json">{
+  "pay_info": {
+    "amount": 100,
+    "currency": "USD",
+    "api_code": "PAYIN_CARD_LOCAL",
+    "callback_url": "https://my-callback.test",
+    "description": "Test Card Payment"
+  },
+  "from": {
+    "payment_type": "card",
+    "provider": "VISA",
+    "name": "John Doe",
+    "email": "john@example.com",
+    "phone": "782589800",
+    "country_code": "1",
+    "nonce": "randomString123",
+    "encrypted_card_number": "",
+    "encrypted_expiry_month": "",
+    "encrypted_expiry_year": "",
+    "encrypted_cvv": ""
+  },
+  "metadata": {
+    "order_id": "12345",
+    "custom_info": "DGS test"
+  }
+}</code></pre>
+
+                        <h4 class="text-lg font-bold mb-3 mt-6">Response - Requires PIN</h4>
+                        <pre class="mb-6"><code class="language-json">{
+  "status": "pending",
+  "charge_id": "chg_ABC123XYZ",
+  "transaction_id": "chg_ABC123XYZ",
+  "amount": 150,
+  "currency": "USD",
+  "customer_id": "cus_ABC123XYZ",
+  "reference": "DGS-1764359999-8888",
+  "processor_code": "02",
+  "next_action": {
+    "type": "requires_pin",
+    "requires_pin": true
+  }
+}</code></pre>
+
+                        <h3 id="card-authorize" class="text-2xl font-bold text-navy mb-4 mt-8">Payment Authorization</h3>
+                        <div class="bg-blue-50 border-l-4 border-primary p-4 mb-4">
+                            <span class="api-method post">POST</span>
+                            <code>/api/authorize_payment</code>
+                        </div>
+
+                        <p class="text-gray-700 mb-6">Complete additional verification steps required by the card issuer, such as PIN, OTP, or address verification.</p>
+
+                        <h4 class="text-lg font-bold mb-3">PIN Authorization</h4>
+                        <pre class="mb-6"><code class="language-json">{
+  "charge_id": "chg_xxxx",
+  "method": "pin",
+  "fields": {
+    "encrypted_pin": ""
+  }
+}</code></pre>
+
+                        <h4 class="text-lg font-bold mb-3">OTP Authorization</h4>
+                        <pre class="mb-6"><code class="language-json">{
+  "charge_id": "chg_xxxx",
+  "method": "otp",
+  "fields": {
+    "code": "123456"
+  }
+}</code></pre>
+
+                        <h4 class="text-lg font-bold mb-3">AVS Verification</h4>
+                        <pre class="mb-6"><code class="language-json">{
+  "charge_id": "chg_xxxx",
+  "method": "avs",
+  "fields": {
+    "city": "Gotham",
+    "state": "Colorado",
+    "line1": "221B Baker Street",
+    "country": "US",
+    "postal_code": "94105"
+  }
+}</code></pre>
+
+                        <h3 id="card-multi-step" class="text-2xl font-bold text-navy mb-4 mt-8">Multi-Step Authentication</h3>
+                        <p class="text-gray-700 mb-6">Some card issuers require multiple verification steps. Your integration must handle <code>next_action</code> responses and continue authorization until completion.</p>
+
+                        <div class="grid md:grid-cols-4 gap-4 mb-6">
+                            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 text-center">
+                                <div class="text-2xl font-bold text-primary mb-2">1</div>
+                                <p class="text-sm font-bold">Initialize Payment</p>
+                            </div>
+                            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 text-center">
+                                <div class="text-2xl font-bold text-primary mb-2">2</div>
+                                <p class="text-sm font-bold">Handle Next Action</p>
+                            </div>
+                            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 text-center">
+                                <div class="text-2xl font-bold text-primary mb-2">3</div>
+                                <p class="text-sm font-bold">Complete Authorization</p>
+                            </div>
+                            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 text-center">
+                                <div class="text-2xl font-bold text-primary mb-2">4</div>
+                                <p class="text-sm font-bold">Repeat if Necessary</p>
+                            </div>
+                        </div>
+
+                        <div class="note-box danger">
+                            <strong>⚠️ Important: Multi-Step Card Authorization</strong><br><br>
+                            Card payments may require multiple authorization steps depending on the issuing bank. Do NOT assume that a single step (PIN, OTP, or redirect) completes the payment.<br><br>
+                            <strong>A card payment is complete ONLY when:</strong><br>
+                            • status = "success"<br>
+                            • AND no next_action is returned
+                        </div>
+
+                        <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mt-6">
+                            <h4 class="font-bold mb-2">Next Action Types</h4>
+                            <ul class="space-y-2 text-sm">
+                                <li><code>requires_pin</code> - Card PIN required</li>
+                                <li><code>requires_otp</code> - OTP sent by issuer</li>
+                                <li><code>requires_avs</code> - Address verification required</li>
+                                <li><code>redirect_url</code> - 3D Secure authentication</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <!-- Payouts Section -->
+                    <section id="payouts" class="doc-section mb-16">
+                        <h2 class="text-3xl font-bold text-navy mb-6 border-b-4 border-primary pb-2">Payout & Disbursement API</h2>
+                        <p class="text-gray-700 mb-6">Send money securely to bank accounts and mobile wallets across Rwanda. For international payouts, our team is ready to assist with tailored cross-border transfer solutions.</p>
+
+                        <div class="grid md:grid-cols-3 gap-4 mb-8">
+                            <div class="border-2 border-primary rounded-lg p-4 text-center">
+                                <i data-lucide="building-2" class="w-12 h-12 mx-auto text-primary mb-2"></i>
+                                <h4 class="font-bold mb-1">Rwanda Bank Transfers</h4>
+                                <p class="text-sm text-gray-600">Fast and reliable processing</p>
+                            </div>
+                            <div class="border-2 border-primary rounded-lg p-4 text-center">
+                                <i data-lucide="smartphone" class="w-12 h-12 mx-auto text-primary mb-2"></i>
+                                <h4 class="font-bold mb-1">Mobile Money Payouts</h4>
+                                <p class="text-sm text-gray-600">MTN, Airtel, Vodafone</p>
+                            </div>
+                            <div class="border-2 border-primary rounded-lg p-4 text-center">
+                                <i data-lucide="globe" class="w-12 h-12 mx-auto text-primary mb-2"></i>
+                                <h4 class="font-bold mb-1">International</h4>
+                                <p class="text-sm text-gray-600">Contact for cross-border</p>
+                            </div>
+                        </div>
+
+                        <h3 id="payout-flow" class="text-2xl font-bold text-navy mb-4">Payout / Disbursement Flow</h3>
+                        <p class="text-gray-700 mb-6">Payouts on DGS Pay follow a clear two-step process: an immediate acknowledgement followed by a final webhook notification once the transfer is completed or fails.</p>
+
+                        <div class="bg-blue-100 border-l-4 border-blue-600 p-4 mb-6">
+                            <h4 class="font-bold mb-2">Step 1 – Send Payout Request</h4>
+                            <p class="text-sm">POST request to <code>/api/init_payout</code></p>
+                        </div>
+
+                        <h3 id="payout-bank" class="text-xl font-bold text-navy mb-4">Bank Payout Example</h3>
+                        <pre class="mb-6"><code class="language-json">{
+  "pay_info": {
+    "api_code": "PAYOUT_BANK",
+    "amount": 1000,
+    "currency": "RWF",
+    "callback_url": "https://your-domain.com/webhook",
+    "description": "Vendor payout",
+    "reference": "REF87287328787"
+  },
+  "to": {
+    "bank": {
+      "account_number": "18287377638728",
+      "bank_code_name": "access_rwanda",
+      "first_name": "Client first name",
+      "last_name": "Client last name"
+    }
+  },
+  "type": "bank",
+  "action": "instant",
+  "simulation": {
+    "context": "successful"
+  }
+}</code></pre>
+
+                        <h3 id="payout-mobile" class="text-xl font-bold text-navy mb-4 mt-6">Mobile Money Payout Example</h3>
+                        <pre class="mb-6"><code class="language-json">{
+  "pay_info": {
+    "api_code": "PAYOUT_MOBILE_MONEY",
+    "amount": 1000,
+    "currency": "RWF",
+    "callback_url": "https://your-domain.com/webhook",
+    "description": "Vendor mobile money payout",
+    "reference": "REF87287328787"
+  },
+  "to": {
+    "mobile_money": {
+      "phone_number": "250788123456",
+      "provider": "MTN",
+      "country": "RW"
+    }
+  },
+  "type": "mobile_money",
+  "action": "instant",
+  "simulation": {
+    "context": "successful"
+  }
+}</code></pre>
+
+                        <div class="note-box info mt-6">
+                            <strong>Note:</strong> phone_number must be in international format (e.g. 2507XXXXXXXX). Provider refers to the mobile network (e.g. mtn, airtel). Country must be a 2-letter ISO country code such as RW, KE, UG, TZ.
+                        </div>
+
+                        <h4 class="text-lg font-bold mb-3 mt-8">Immediate Response (Acknowledgement)</h4>
+                        <pre class="mb-6"><code class="language-json">{
+  "status": "NEW",
+  "message": "Transfer created",
+  "code": null,
+  "transfer_id": "trf_7nyftY7EzWWgv7",
+  "transaction_id": 97,
+  "tx_ref": "DGSPAYOUT176588029657501",
+  "payout_type": "bank",
+  "amount": 1000,
+  "currency": "RWF",
+  "fee": 500,
+  "created_at": "2025-12-16T10:18:16.788Z",
+  "bank": {
+    "account_number": "2323389387",
+    "bank_code": "30",
+    "branch": " ",
+    "account_name": "Customer Payout"
+  }
+}</code></pre>
+
+                        <div class="note-box warning">
+                            <strong>Important:</strong> At this stage, the payout is still processing. Final status will be sent to your callback_url.
+                        </div>
+
+                        <h4 class="text-lg font-bold mb-3 mt-8">Bank Payout Success Webhook</h4>
+                        <pre class="mb-6"><code class="language-json">{
+  "event": "transaction.completed",
+  "status": "success",
+  "direction": "disbursement",
+  "reference": "5748745ug8ufdgjhveyebjhcdbchb",
+  "transaction_id": "trf_yMZATJ11yVPNkZ",
+  "amount": 50000,
+  "currency": "NGN",
+  "fee": 500,
+  "net_amount": 49500,
+  "payout_type": "bank",
+  "beneficiary": {
+    "type": "bank",
+    "account_number": "0122333334",
+    "bank_code": "044",
+    "branch": " ",
+    "name": null
+  },
+  "actual_debit_amount": 50000,
+  "vat": 3750,
+  "rate_used": 0.00123,
+  "metadata": {},
+  "proof": "504828363550713897092362940989"
+}</code></pre>
+
+                        <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mt-6">
+                            <h4 class="font-bold mb-3">Supported Banks (bank_code_name)</h4>
+                            <div class="grid md:grid-cols-3 gap-2 text-sm">
+                                <div>• access_rwanda</div>
+                                <div>• equity_bank</div>
+                                <div>• bank_of_africa</div>
+                                <div>• ncbc_bank_rwanda</div>
+                                <div>• cogebanque</div>
+                                <div>• rim_ltd</div>
+                                <div>• letshego_rwanda</div>
+                                <div>• atlantique_microfinance</div>
+                                <div>• duterimbere</div>
+                                <div>• vision_fund</div>
+                                <div>• financial_safety</div>
+                                <div>• inkunga_finance</div>
+                                <div>• ecobank</div>
+                                <div>• copedu</div>
+                                <div>• banque_de_kigali</div>
+                                <div>• banque_populaire</div>
+                                <div>• zigama_css</div>
+                                <div>• unguka_bank</div>
+                                <div>• ab_bank</div>
+                                <div>• umwalimu_sacco</div>
+                                <div>• goshen_finance</div>
+                                <div>• bnr</div>
+                                <div>• gt_bank</div>
+                            </div>
+                        </div>
+
+                        <div class="note-box warning mt-6">
+                            <strong>Important:</strong> Minimum payout amount is 300 RWF
+                        </div>
+                    </section>
+
+                    <!-- Wallet Section -->
+                    <section id="wallet" class="doc-section mb-16">
+                        <h2 class="text-3xl font-bold text-navy mb-6 border-b-4 border-primary pb-2">Wallet & Transactions API</h2>
+                        <p class="text-gray-700 mb-6">Access your account balance, list all transactions, and check the status of each payment — all securely through our API.</p>
+
+                        <div class="grid md:grid-cols-3 gap-4 mb-8">
+                            <div class="border-2 border-primary rounded-lg p-4 text-center">
+                                <i data-lucide="wallet" class="w-12 h-12 mx-auto text-primary mb-2"></i>
+                                <h4 class="font-bold mb-1">Account Balance</h4>
+                                <p class="text-sm text-gray-600">Check balance quickly</p>
+                            </div>
+                            <div class="border-2 border-primary rounded-lg p-4 text-center">
+                                <i data-lucide="list" class="w-12 h-12 mx-auto text-primary mb-2"></i>
+                                <h4 class="font-bold mb-1">List Transactions</h4>
+                                <p class="text-sm text-gray-600">Full payment history</p>
+                            </div>
+                            <div class="border-2 border-primary rounded-lg p-4 text-center">
+                                <i data-lucide="search" class="w-12 h-12 mx-auto text-primary mb-2"></i>
+                                <h4 class="font-bold mb-1">Payment Status</h4>
+                                <p class="text-sm text-gray-600">Track in real time</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-blue-50 border-l-4 border-primary p-4 mb-6">
+                            <span class="api-method post">POST</span>
+                            <code>/api-v2/wallet</code>
+                        </div>
+
+                        <table class="mb-8">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Type</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>action</code></td>
+                                    <td>string</td>
+                                    <td>Operation: balance, transaction_list, or transaction_status</td>
+                                </tr>
+                                <tr>
+                                    <td><code>reference</code></td>
+                                    <td>string</td>
+                                    <td>Transaction reference (required for transaction_status)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>limit</code></td>
+                                    <td>integer</td>
+                                    <td>Number of transactions (optional, default 50)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>offset</code></td>
+                                    <td>integer</td>
+                                    <td>Starting index (optional, default 0)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h3 id="wallet-balance" class="text-xl font-bold text-navy mb-4">Get Wallet Balance</h3>
+                        <pre class="mb-6"><code class="language-bash">curl -X POST "https://pay.digitalservicescenter.rw/api-v2/wallet" \
+-H "Authorization: Bearer YOUR_DGS_API_TOKEN" \
+-H "Content-Type: application/json" \
+-d '{"action":"balance"}'</code></pre>
+
+                        <h4 class="text-lg font-bold mb-3">Response</h4>
+                        <pre class="mb-6"><code class="language-json">{
+  "status": "success",
+  "balance": 15000.00,
+  "total_incoming": 20000.00,
+  "total_outgoing": 5000.00,
+  "net_incoming": 20000.00,
+  "net_outgoing": 5000.00,
+  "currency": "RWF"
+}</code></pre>
+
+                        <h3 id="wallet-transactions" class="text-xl font-bold text-navy mb-4 mt-8">List Transactions</h3>
+                        <pre class="mb-6"><code class="language-bash">curl -X POST "https://pay.digitalservicescenter.rw/api-v2/wallet" \
+-H "Authorization: Bearer YOUR_DGS_API_TOKEN" \
+-H "Content-Type: application/json" \
+-d '{"action":"transaction_list","limit":20,"offset":0}'</code></pre>
+
+                        <h3 id="wallet-status" class="text-xl font-bold text-navy mb-4 mt-8">Get Transaction Status</h3>
+                        <pre class="mb-6"><code class="language-bash">curl -X POST "https://pay.digitalservicescenter.rw/api-v2/wallet" \
+-H "Authorization: Bearer YOUR_DGS_API_TOKEN" \
+-H "Content-Type: application/json" \
+-d '{"action":"transaction_status","reference":"TXN-2025-0001"}'</code></pre>
+                    </section>
+
+                    <!-- Simulation Section -->
+                    <section id="simulation" class="doc-section mb-16">
+                        <h2 class="text-3xl font-bold text-navy mb-6 border-b-4 border-primary pb-2">Testing & Simulation</h2>
+                        <p class="text-gray-700 mb-6">DGS Pay provides comprehensive simulation capabilities to test payment flows without real transactions.</p>
+
+                        <h3 class="text-xl font-bold text-navy mb-4">Simulation Context Values</h3>
+                        <table class="mb-6">
+                            <thead>
+                                <tr>
+                                    <th>Context</th>
+                                    <th>Meaning</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>auth_pin</code></td>
+                                    <td>Mock PIN authentication (customer enters PIN/OTP)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>auth_pin_3ds</code></td>
+                                    <td>Mock failover from PIN to 3DS authentication</td>
+                                </tr>
+                                <tr>
+                                    <td><code>auth_3ds</code></td>
+                                    <td>Mock 3DS authentication and return a redirect URL</td>
+                                </tr>
+                                <tr>
+                                    <td><code>auth_avs</code></td>
+                                    <td>Mock AVS flow (billing address verification)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h3 class="text-xl font-bold text-navy mb-4 mt-6">Simulation Response Options</h3>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-green-50 border border-green-200 rounded p-3 text-sm">
+                                <code class="font-bold">approved</code>
+                            </div>
+                            <div class="bg-yellow-50 border border-yellow-200 rounded p-3 text-sm">
+                                <code class="font-bold">insufficient_funds</code>
+                            </div>
+                            <div class="bg-red-50 border border-red-200 rounded p-3 text-sm">
+                                <code class="font-bold">incorrect_pin</code>
+                            </div>
+                            <div class="bg-red-50 border border-red-200 rounded p-3 text-sm">
+                                <code class="font-bold">expired_card</code>
+                            </div>
+                            <div class="bg-red-50 border border-red-200 rounded p-3 text-sm">
+                                <code class="font-bold">blocked_first_use</code>
+                            </div>
+                            <div class="bg-red-50 border border-red-200 rounded p-3 text-sm">
+                                <code class="font-bold">exceeds_withdrawal_limit</code>
+                            </div>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-navy mb-4 mt-8">Payout Simulation Context</h3>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-green-50 border border-green-200 rounded p-3 text-sm">
+                                <code class="font-bold">successful</code>
+                            </div>
+                            <div class="bg-red-50 border border-red-200 rounded p-3 text-sm">
+                                <code class="font-bold">insufficient_balance</code>
+                            </div>
+                            <div class="bg-red-50 border border-red-200 rounded p-3 text-sm">
+                                <code class="font-bold">blocked_bank</code>
+                            </div>
+                            <div class="bg-red-50 border border-red-200 rounded p-3 text-sm">
+                                <code class="font-bold">amount_below_limit_error</code>
+                            </div>
+                            <div class="bg-red-50 border border-red-200 rounded p-3 text-sm">
+                                <code class="font-bold">amount_exceed_limit_error</code>
+                            </div>
+                            <div class="bg-red-50 border border-red-200 rounded p-3 text-sm">
+                                <code class="font-bold">duplicate_reference</code>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Error Codes Section -->
+                    <section id="error-codes" class="doc-section mb-16">
+                        <h2 class="text-3xl font-bold text-navy mb-6 border-b-4 border-primary pb-2">Error Codes</h2>
+                        
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Status</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>10400</code></td>
+                                    <td>Bad Request</td>
+                                    <td>Invalid request parameters</td>
+                                </tr>
+                                <tr>
+                                    <td><code>401</code></td>
+                                    <td>Unauthorized</td>
+                                    <td>Invalid or missing API token</td>
+                                </tr>
+                                <tr>
+                                    <td><code>403</code></td>
+                                    <td>Forbidden</td>
+                                    <td>API code not enabled in dashboard</td>
+                                </tr>
+                                <tr>
+                                    <td><code>02</code></td>
+                                    <td>Pending</td>
+                                    <td>Awaiting customer authorization</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="bg-gray-50 border border-gray-200 rounded-lg p-6 mt-6">
+                            <h3 class="font-bold mb-4">Status vs Error</h3>
+                            <ul class="space-y-2 text-sm">
+                                <li><strong>Status "error"</strong> - Request failed DGS validation</li>
+                                <li><strong>Status "failed"</strong> - Passed DGS validation but failed at provider level</li>
+                                <li><strong>Status "pending"</strong> - Awaiting customer authorization</li>
+                                <li><strong>Status "success"</strong> - Payment completed successfully</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <!-- Support Section -->
+                    <section class="bg-gradient-to-r from-primary to-navy text-white rounded-lg p-8 text-center">
+                        <i data-lucide="headphones" class="w-16 h-16 mx-auto mb-4 text-accent"></i>
+                        <h2 class="text-3xl font-bold mb-4">Need Help?</h2>
+                        <p class="text-xl mb-6 text-blue-100">Our technical team is ready to assist you with integration</p>
+                        <a href="get-started.html" class="inline-block bg-white text-primary px-8 py-3 rounded-md font-bold hover:bg-gray-100 transition">
+                            Contact Support
+                        </a>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-navy text-white py-12 px-4 sm:px-6 lg:px-8 mt-16">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">DGS<span class="text-accent">-Pay</span></h3>
+                    <p class="text-gray-300 text-sm">Enterprise payment infrastructure for Africa</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Product</h4>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li><a href="pricing.html" class="hover:text-white">Pricing</a></li>
+                        <li><a href="documentation.html" class="hover:text-white">Documentation</a></li>
+                        <li><a href="why-dgs-pay.html" class="hover:text-white">Why DGS-Pay</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li><a href="about.html" class="hover:text-white">About</a></li>
+                        <li><a href="partners.html" class="hover:text-white">Partners</a></li>
+                        <li><a href="#" class="hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2025 DGS-Pay. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Get started with DGS-Pay in minutes. Create your account and start accepting payments across Africa.">
+    <title>Get Started - DGS-Pay</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        navy: '#1e3a8a',
+                        accent: '#f97316'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@latest/font/lucide.min.css">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="bg-white text-gray-900">
+    <!-- Announcement Bar -->
+    <div id="announcement-bar" class="bg-navy text-white py-2 px-4 text-center text-sm">
+        <span>📢 News: DGS-Pay API v2.0 is now available with enhanced features</span>
+        <button onclick="dismissAnnouncement()" class="ml-4 text-white hover:text-gray-300 font-bold">&times;</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm desktop-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-navy">DGS<span class="text-primary">-Pay</span></a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-primary font-medium">Home</a>
+                    <a href="pricing.html" class="text-gray-700 hover:text-primary font-medium">Pricing</a>
+                    <a href="documentation.html" class="text-gray-700 hover:text-primary font-medium">Documentation</a>
+                    <a href="why-dgs-pay.html" class="text-gray-700 hover:text-primary font-medium">Why DGS-Pay</a>
+                    <a href="partners.html" class="text-gray-700 hover:text-primary font-medium">Partners</a>
+                    <a href="about.html" class="text-gray-700 hover:text-primary font-medium">About</a>
+                </div>
+                <div class="hidden md:flex space-x-4">
+                    <a href="get-started.html" class="bg-primary text-white px-6 py-2 rounded-md font-medium hover:bg-blue-800 transition">Get Started</a>
+                    <a href="login.html" class="border-2 border-primary text-primary px-6 py-2 rounded-md font-medium hover:bg-primary hover:text-white transition">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-nav fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50 md:hidden">
+        <div class="flex justify-around items-center h-16">
+            <a href="index.html" class="flex flex-col items-center text-gray-600 hover:text-primary">
+                <i data-lucide="home" class="w-5 h-5"></i>
+                <span class="text-xs mt-1">Home</span>
+            </a>
+            <a href="pricing.html" class="flex flex-col items-center text-gray-600 hover:text-primary">
+                <i data-lucide="dollar-sign" class="w-5 h-5"></i>
+                <span class="text-xs mt-1">Pricing</span>
+            </a>
+            <a href="documentation.html" class="flex flex-col items-center text-gray-600 hover:text-primary">
+                <i data-lucide="book-open" class="w-5 h-5"></i>
+                <span class="text-xs mt-1">Docs</span>
+            </a>
+            <a href="get-started.html" class="flex flex-col items-center text-primary">
+                <i data-lucide="rocket" class="w-5 h-5"></i>
+                <span class="text-xs mt-1">Start</span>
+            </a>
+            <a href="login.html" class="flex flex-col items-center text-gray-600 hover:text-primary">
+                <i data-lucide="user" class="w-5 h-5"></i>
+                <span class="text-xs mt-1">Account</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="bg-white py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-5xl font-bold text-navy mb-6">Get Started with DGS-Pay</h1>
+            <p class="text-xl text-gray-600 mb-8">Start accepting payments in minutes. No setup fees, no monthly charges.</p>
+        </div>
+    </section>
+
+    <!-- Steps Section -->
+    <section class="bg-gray-50 py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-navy mb-4">Three Simple Steps</h2>
+                <p class="text-gray-600 text-lg">From signup to first payment in under 10 minutes</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-lg border-2 border-gray-200 relative">
+                    <div class="absolute -top-4 -left-4 w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl font-bold">
+                        1
+                    </div>
+                    <i data-lucide="user-plus" class="w-16 h-16 text-primary mb-4 mx-auto block"></i>
+                    <h3 class="text-xl font-bold text-navy mb-4 text-center">Create Your Account</h3>
+                    <p class="text-gray-700 text-center mb-4">Sign up with your business email and complete verification in minutes</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-start">
+                            <i data-lucide="check" class="w-4 h-4 text-green-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                            <span>Business information</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check" class="w-4 h-4 text-green-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                            <span>Email verification</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check" class="w-4 h-4 text-green-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                            <span>KYC compliance</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg border-2 border-gray-200 relative">
+                    <div class="absolute -top-4 -left-4 w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl font-bold">
+                        2
+                    </div>
+                    <i data-lucide="key" class="w-16 h-16 text-primary mb-4 mx-auto block"></i>
+                    <h3 class="text-xl font-bold text-navy mb-4 text-center">Get Your API Keys</h3>
+                    <p class="text-gray-700 text-center mb-4">Access your sandbox and live API keys from the dashboard</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-start">
+                            <i data-lucide="check" class="w-4 h-4 text-green-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                            <span>Sandbox environment</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check" class="w-4 h-4 text-green-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                            <span>Test API credentials</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check" class="w-4 h-4 text-green-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                            <span>Production keys when ready</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg border-2 border-gray-200 relative">
+                    <div class="absolute -top-4 -left-4 w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white text-xl font-bold">
+                        3
+                    </div>
+                    <i data-lucide="code" class="w-16 h-16 text-primary mb-4 mx-auto block"></i>
+                    <h3 class="text-xl font-bold text-navy mb-4 text-center">Integrate & Go Live</h3>
+                    <p class="text-gray-700 text-center mb-4">Follow our documentation to integrate payments into your application</p>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li class="flex items-start">
+                            <i data-lucide="check" class="w-4 h-4 text-green-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                            <span>Code examples</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check" class="w-4 h-4 text-green-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                            <span>Test in sandbox</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="check" class="w-4 h-4 text-green-600 mr-2 flex-shrink-0 mt-0.5"></i>
+                            <span>Launch production</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signup Form Section -->
+    <section class="bg-white py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto">
+            <div class="bg-white border-2 border-gray-200 rounded-lg p-8">
+                <h2 class="text-3xl font-bold text-navy mb-6 text-center">Create Your Free Account</h2>
+                <form class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-navy mb-2">First Name *</label>
+                            <input type="text" required class="w-full px-4 py-2 border-2 border-gray-300 rounded-md focus:border-primary focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-navy mb-2">Last Name *</label>
+                            <input type="text" required class="w-full px-4 py-2 border-2 border-gray-300 rounded-md focus:border-primary focus:outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-navy mb-2">Business Email *</label>
+                        <input type="email" required class="w-full px-4 py-2 border-2 border-gray-300 rounded-md focus:border-primary focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-navy mb-2">Business Name *</label>
+                        <input type="text" required class="w-full px-4 py-2 border-2 border-gray-300 rounded-md focus:border-primary focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-navy mb-2">Phone Number *</label>
+                        <input type="tel" required class="w-full px-4 py-2 border-2 border-gray-300 rounded-md focus:border-primary focus:outline-none" placeholder="+250 788 123 456">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-navy mb-2">Country *</label>
+                        <select required class="w-full px-4 py-2 border-2 border-gray-300 rounded-md focus:border-primary focus:outline-none">
+                            <option value="">Select your country</option>
+                            <option value="RW">Rwanda</option>
+                            <option value="UG">Uganda</option>
+                            <option value="KE">Kenya</option>
+                            <option value="NG">Nigeria</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-navy mb-2">Password *</label>
+                        <input type="password" required class="w-full px-4 py-2 border-2 border-gray-300 rounded-md focus:border-primary focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="flex items-start">
+                            <input type="checkbox" required class="mt-1 mr-3">
+                            <span class="text-sm text-gray-700">I agree to the <a href="#" class="text-primary hover:underline">Terms of Service</a> and <a href="#" class="text-primary hover:underline">Privacy Policy</a></span>
+                        </label>
+                    </div>
+                    <button type="submit" class="w-full bg-primary text-white py-3 rounded-md font-bold text-lg hover:bg-blue-800 transition">
+                        Create Account
+                    </button>
+                    <p class="text-center text-sm text-gray-600">
+                        Already have an account? <a href="login.html" class="text-primary font-bold hover:underline">Log in</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- What's Next Section -->
+    <section class="bg-gray-50 py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-navy mb-4">What Happens After Signup?</h2>
+                <p class="text-gray-600 text-lg">Here's what you'll get immediately</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-lg border border-gray-200 text-center">
+                    <i data-lucide="mail-check" class="w-12 h-12 text-primary mx-auto mb-4"></i>
+                    <h3 class="font-bold text-navy mb-2">Welcome Email</h3>
+                    <p class="text-sm text-gray-600">With your account details and next steps</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg border border-gray-200 text-center">
+                    <i data-lucide="layout-dashboard" class="w-12 h-12 text-primary mx-auto mb-4"></i>
+                    <h3 class="font-bold text-navy mb-2">Dashboard Access</h3>
+                    <p class="text-sm text-gray-600">Manage payments and view analytics</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg border border-gray-200 text-center">
+                    <i data-lucide="key" class="w-12 h-12 text-primary mx-auto mb-4"></i>
+                    <h3 class="font-bold text-navy mb-2">API Keys</h3>
+                    <p class="text-sm text-gray-600">Sandbox keys to start testing immediately</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg border border-gray-200 text-center">
+                    <i data-lucide="book-open" class="w-12 h-12 text-primary mx-auto mb-4"></i>
+                    <h3 class="font-bold text-navy mb-2">Documentation</h3>
+                    <p class="text-sm text-gray-600">Complete API reference and guides</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Need Help Section -->
+    <section class="bg-white py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-navy text-white rounded-lg p-8 text-center">
+                <i data-lucide="headphones" class="w-16 h-16 mx-auto mb-4 text-accent"></i>
+                <h2 class="text-3xl font-bold mb-4">Need Help Getting Started?</h2>
+                <p class="text-xl mb-6 text-blue-100">Our team is here to help you integrate successfully</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="documentation.html" class="bg-white text-navy px-6 py-3 rounded-md font-bold hover:bg-gray-100 transition">
+                        View Documentation
+                    </a>
+                    <a href="about.html" class="border-2 border-white text-white px-6 py-3 rounded-md font-bold hover:bg-white hover:text-navy transition">
+                        Contact Support
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy text-white py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">DGS<span class="text-accent">-Pay</span></h3>
+                    <p class="text-gray-300 text-sm">Enterprise payment infrastructure for Africa</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Product</h4>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li><a href="pricing.html" class="hover:text-white">Pricing</a></li>
+                        <li><a href="documentation.html" class="hover:text-white">Documentation</a></li>
+                        <li><a href="why-dgs-pay.html" class="hover:text-white">Why DGS-Pay</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li><a href="about.html" class="hover:text-white">About</a></li>
+                        <li><a href="partners.html" class="hover:text-white">Partners</a></li>
+                        <li><a href="#" class="hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2025 DGS-Pay. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>
